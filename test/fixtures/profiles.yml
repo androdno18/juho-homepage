@@ -1,0 +1,9 @@
+one:
+  name: Juho Kim
+  headline: Student developer
+  bio: Building practical Ruby on Rails products.
+
+two:
+  name: Mina Lee
+  headline: Backend engineer student
+  bio: Interested in APIs, tests, and clean architecture.

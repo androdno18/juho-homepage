@@ -1,0 +1,60 @@
+<%= form_with model: [ :admin, portfolio ], local: true do |form| %>
+  <% if portfolio.errors.any? %>
+    <div class="error-box">
+      <h2><%= pluralize(portfolio.errors.count, "error") %> prevented saving:</h2>
+      <ul>
+        <% portfolio.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-grid">
+    <div>
+      <%= form.label :period %>
+      <%= form.text_field :period, required: true %>
+    </div>
+
+    <div>
+      <%= form.label :title %>
+      <%= form.text_field :title, required: true %>
+    </div>
+
+    <div>
+      <%= form.label :main_content %>
+      <%= form.text_area :main_content, rows: 4, required: true %>
+    </div>
+
+    <div>
+      <%= form.label :tech_stack %>
+      <%= form.text_field :tech_stack, required: true %>
+    </div>
+
+    <div>
+      <%= form.label :notes %>
+      <%= form.text_area :notes, rows: 3 %>
+    </div>
+
+    <div>
+      <%= form.label :share_url, "Share URL" %>
+      <%= form.url_field :share_url, placeholder: "https://example.com" %>
+    </div>
+
+    <div>
+      <%= form.label :shared_file, "Share File" %>
+      <%= form.file_field :shared_file %>
+
+      <% if portfolio.shared_file.attached? %>
+        <p class="current-file">
+          Current file:
+          <%= link_to portfolio.shared_file.filename.to_s, rails_blob_path(portfolio.shared_file, disposition: "attachment") %>
+        </p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit %>
+  </div>
+<% end %>

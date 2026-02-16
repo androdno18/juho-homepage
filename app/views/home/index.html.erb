@@ -1,0 +1,87 @@
+<% display_name = @profile&.name || "Future Developer" %>
+<% display_headline = @profile&.headline || "Student building real-world web products" %>
+<% display_bio = @profile&.bio || "I am preparing to become a professional software developer and continuously improving through practical projects." %>
+
+<section class="hero-card">
+  <div class="hero-profile">
+    <% if @profile&.photo&.attached? %>
+      <%= image_tag url_for(@profile.photo), alt: "#{display_name} profile photo", class: "profile-photo" %>
+    <% else %>
+      <%= image_tag "profile-placeholder.svg", alt: "Profile placeholder", class: "profile-photo" %>
+    <% end %>
+
+    <div>
+      <p class="eyebrow">Student Portfolio</p>
+      <h1><%= display_name %></h1>
+      <p class="headline"><%= display_headline %></p>
+      <p class="bio"><%= display_bio %></p>
+    </div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>Main Career Highlights</h2>
+
+  <% if @featured_portfolios.any? %>
+    <ul class="timeline-list">
+      <% @featured_portfolios.each do |portfolio| %>
+        <li>
+          <p class="period"><%= portfolio.period %></p>
+          <p class="title"><%= portfolio.title %></p>
+          <p><%= portfolio.main_content %></p>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No highlights yet. Add portfolio entries from the admin page.</p>
+  <% end %>
+</section>
+
+<section class="section-card">
+  <h2>Portfolio Search</h2>
+
+  <%= form_with url: root_path, method: :get, class: "search-form" do |form| %>
+    <%= form.text_field :q, value: @query, placeholder: "Search by period, title, content, or tech stack" %>
+    <%= form.submit "Search" %>
+  <% end %>
+
+  <% if @portfolios.any? %>
+    <div class="portfolio-grid">
+      <% @portfolios.each do |portfolio| %>
+        <article class="portfolio-card">
+          <dl>
+            <dt>Period</dt>
+            <dd><%= portfolio.period %></dd>
+
+            <dt>Title</dt>
+            <dd><%= portfolio.title %></dd>
+
+            <dt>Main Content</dt>
+            <dd><%= portfolio.main_content %></dd>
+
+            <dt>Tech Stack</dt>
+            <dd><%= portfolio.tech_stack %></dd>
+
+            <dt>Notes</dt>
+            <dd><%= portfolio.notes.presence || "-" %></dd>
+
+            <dt>Share</dt>
+            <dd class="share-links">
+              <% if portfolio.share_url.present? %>
+                <%= link_to "Visit URL", portfolio.share_url, target: "_blank", rel: "noopener noreferrer" %>
+              <% end %>
+              <% if portfolio.shared_file.attached? %>
+                <%= link_to "Download File", rails_blob_path(portfolio.shared_file, disposition: "attachment") %>
+              <% end %>
+              <% if portfolio.share_url.blank? && !portfolio.shared_file.attached? %>
+                <span>-</span>
+              <% end %>
+            </dd>
+          </dl>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p>No portfolios match your search.</p>
+  <% end %>
+</section>

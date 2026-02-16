@@ -1,0 +1,15 @@
+one:
+  period: 2025.09 - 2026.02
+  title: Portfolio Homepage
+  main_content: Built a personal portfolio with search and admin tools.
+  tech_stack: Ruby on Rails, SQLite, Docker
+  notes: Added tests for core features.
+  share_url: https://example.com/portfolio
+
+two:
+  period: 2025.03 - 2025.08
+  title: Team Study Tracker
+  main_content: Delivered assignment and schedule tracking for student teams.
+  tech_stack: Ruby, Rails, Hotwire
+  notes: Improved team collaboration.
+  share_url: https://example.com/tracker

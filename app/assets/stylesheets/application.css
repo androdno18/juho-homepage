@@ -1,0 +1,285 @@
+:root {
+  --bg: #f3efe5;
+  --surface: #fffaf1;
+  --surface-strong: #fff;
+  --text: #1f2a36;
+  --muted: #566375;
+  --accent: #b3541e;
+  --accent-dark: #8e4318;
+  --border: #dfd5c8;
+  --danger: #b4232c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #fffaf1, #f2e8d8 45%, #e8dcc9 100%);
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  font-family: "Palatino Linotype", "Book Antiqua", serif;
+  margin: 0 0 0.75rem;
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: var(--accent-dark);
+}
+
+.page-shell {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.hero-card,
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 14px 24px rgba(90, 73, 56, 0.08);
+}
+
+.hero-profile {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.profile-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 3px solid #efe3d2;
+  background: #f8f1e6;
+}
+
+.eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.headline {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.bio {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.timeline-list li {
+  border-left: 4px solid var(--accent);
+  background: var(--surface-strong);
+  padding: 0.75rem;
+  border-radius: 12px;
+}
+
+.period {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.title {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.search-form input[type="text"] {
+  flex: 1;
+  min-width: 220px;
+}
+
+input,
+textarea,
+button {
+  width: 100%;
+  padding: 0.62rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font: inherit;
+}
+
+button,
+input[type="submit"],
+.button-link {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.button-link {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.62rem 0.9rem;
+  border-radius: 10px;
+}
+
+button:hover,
+input[type="submit"]:hover,
+.button-link:hover {
+  background: var(--accent-dark);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.portfolio-card {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+
+.portfolio-card dl {
+  margin: 0;
+}
+
+.portfolio-card dt {
+  font-weight: 700;
+  margin-top: 0.65rem;
+}
+
+.portfolio-card dt:first-child {
+  margin-top: 0;
+}
+
+.portfolio-card dd {
+  margin: 0.2rem 0 0;
+}
+
+.share-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  padding: 0.55rem;
+  vertical-align: middle;
+}
+
+.action-links {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.danger-button {
+  background: var(--danger);
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.form-actions {
+  margin-bottom: 1rem;
+}
+
+.current-file {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.error-box {
+  border: 1px solid #e38f95;
+  background: #ffe8ea;
+  border-radius: 10px;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.flash {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  margin: 0 0 0.75rem;
+  border: 1px solid transparent;
+}
+
+.flash-notice {
+  background: #e3f9ed;
+  border-color: #9cddba;
+}
+
+.flash-alert {
+  background: #ffecec;
+  border-color: #ffc9cf;
+}
+
+@media (max-width: 760px) {
+  .hero-profile {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-photo {
+    width: 140px;
+    height: 140px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
